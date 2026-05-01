@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Brow - Sistema de Gestão Profissional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            color: #f2f2f2;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 200, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            font-weight: 900;
+            color: #000;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #daa520 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.3));
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: #00c8ff;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .divider {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, #00c8ff, transparent);
+            margin: 20px auto;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .intro {
+            background: rgba(20, 20, 40, 0.6);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 50px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.1);
+        }
+
+        .intro p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #d0d0d0;
+        }
+
+        .quick-start {
+            background: rgba(20, 20, 40, 0.8);
+            border: 2px solid rgba(0, 200, 255, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .quick-start h2 {
+            color: #00c8ff;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            color: #00ff00;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .module-card {
+            background: rgba(20, 20, 40, 0.6);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+            opacity: 0.6;
+        }
+
+        .module-card:hover {
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 12px 48px rgba(255, 215, 0, 0.25);
+            transform: translateY(-8px);
+        }
+
+        .module-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .module-card h3 {
+            color: #ffd700;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .module-card p {
+            color: #b0b0b0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .doc-card {
+            background: rgba(20, 20, 40, 0.6);
+            border: 2px solid rgba(0, 200, 255, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .doc-card:hover {
+            border-color: rgba(0, 200, 255, 0.6);
+            box-shadow: 0 8px 32px rgba(0, 200, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .doc-card h4 {
+            color: #00c8ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .doc-card p {
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #ffd700;
+            margin: 40px 0 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #000;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #00c8ff 0%, #00e5ff 100%);
+            border-color: #00c8ff;
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 200, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 0 40px rgba(0, 200, 255, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid rgba(255, 215, 0, 0.2);
+            color: #808080;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">DJ</div>
+            <h1>DJ Brow</h1>
+            <p class="tagline">Sistema de Gestão Profissional</p>
+            <div class="divider"></div>
+        </header>
+
+        <div class="intro">
+            <p>
+                <strong>DJ Brow</strong> é um sistema completo de gestão para profissionais de DJ e eventos. 
+                Controle seu estoque, clientes, orçamentos, contratos, fluxo de caixa e muito mais em um único lugar.
+            </p>
+            <p>
+                Com interface moderna, responsiva e segura, o DJ Brow ajuda você a organizar seu negócio 
+                e tomar decisões baseadas em dados reais.
+            </p>
+        </div>
+
+        <div class="quick-start">
+            <h2>⚡ Início Rápido</h2>
+            <p>Para começar a usar o DJ Brow, siga estes passos:</p>
+            
+            <div class="code-block">
+# 1. Clone o repositório<br>
+git clone https://github.com/seu-usuario/dj-brow-gestao.git<br>
+cd dj-brow-gestao<br>
+<br>
+# 2. Instale as dependências<br>
+pnpm install<br>
+<br>
+# 3. Configure o banco de dados<br>
+# Edite o arquivo .env com suas credenciais<br>
+<br>
+# 4. Inicie o servidor<br>
+pnpm dev<br>
+<br>
+# 5. Abra no navegador<br>
+# http://localhost:3000
+            </div>
+
+            <p style="margin-top: 20px; color: #ffd700;">
+                <strong>💡 Dica:</strong> Você precisará de Node.js, pnpm e um banco de dados MySQL/TiDB configurados.
+            </p>
+        </div>
+
+        <h2 class="section-title">📊 Módulos Principais</h2>
+        <div class="modules-grid">
+            <div class="module-card">
+                <div class="module-icon">📈</div>
+                <h3>Dashboard</h3>
+                <p>Resumo financeiro do mês com receitas, despesas, lucro e alertas de estoque baixo.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">👥</div>
+                <h3>Clientes</h3>
+                <p>Gestão completa de clientes com busca por nome, telefone ou CPF. Dados criptografados.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">📦</div>
+                <h3>Estoque</h3>
+                <p>Controle de equipamentos (cabos, iluminação, som, etc.) com alertas de quantidade mínima.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">💰</div>
+                <h3>Fluxo de Caixa</h3>
+                <p>Registre entradas e saídas com categorias, filtros por período e relatórios mensais/anuais.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">📋</div>
+                <h3>Orçamentos</h3>
+                <p>Crie orçamentos personalizados com verificação automática de conflito de datas.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">📝</div>
+                <h3>Contratos</h3>
+                <p>Modelos de contrato por tipo de evento com pré-preenchimento automático de dados.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🧾</div>
+                <h3>Recibos</h3>
+                <p>Gere recibos de pagamento com numeração sequencial automática.</p>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">📊</div>
+                <h3>Relatórios</h3>
+                <p>Análises financeiras com gráficos de ganhos mensais, anuais e por tipo de serviço.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">📚 Documentação</h2>
+        <div class="docs-grid">
+            <a href="README.md" class="doc-card" target="_blank">
+                <h4>📖 README</h4>
+                <p>Índice principal com visão geral do projeto e links para toda documentação.</p>
+            </a>
+
+            <a href="QUICK_START.md" class="doc-card" target="_blank">
+                <h4>⚡ Quick Start</h4>
+                <p>Guia rápido para começar em 5 minutos. Passo a passo simplificado.</p>
+            </a>
+
+            <a href="README_SISTEMA.md" class="doc-card" target="_blank">
+                <h4>🔧 Documentação Completa</h4>
+                <p>Documentação técnica detalhada de todos os módulos e funcionalidades.</p>
+            </a>
+
+            <a href="DEPLOY.md" class="doc-card" target="_blank">
+                <h4>🚀 Deployment</h4>
+                <p>Guia completo para fazer deploy do sistema em produção.</p>
+            </a>
+
+            <a href="CHANGELOG.md" class="doc-card" target="_blank">
+                <h4>📝 Changelog</h4>
+                <p>Histórico de versões e mudanças implementadas no sistema.</p>
+            </a>
+
+            <a href=".env.example" class="doc-card" target="_blank">
+                <h4>⚙️ Configuração</h4>
+                <p>Exemplo de arquivo .env com todas as variáveis necessárias.</p>
+            </a>
+        </div>
+
+        <h2 class="section-title">✨ Características</h2>
+        <div class="intro">
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 12px;">✅ <strong>Autenticação OAuth</strong> - Login seguro com Manus</li>
+                <li style="margin-bottom: 12px;">✅ <strong>Criptografia AES-256</strong> - Dados sensíveis protegidos</li>
+                <li style="margin-bottom: 12px;">✅ <strong>PWA</strong> - Instalável como app no celular</li>
+                <li style="margin-bottom: 12px;">✅ <strong>Responsivo</strong> - Funciona em mobile, tablet e desktop</li>
+                <li style="margin-bottom: 12px;">✅ <strong>Banco de Dados</strong> - MySQL/TiDB com Drizzle ORM</li>
+                <li style="margin-bottom: 12px;">✅ <strong>API tRPC</strong> - Tipagem end-to-end</li>
+                <li style="margin-bottom: 12px;">✅ <strong>Design Premium</strong> - Tema dourado com efeitos modernos</li>
+                <li style="margin-bottom: 12px;">✅ <strong>Testes</strong> - Suite completa com Vitest</li>
+            </ul>
+        </div>
+
+        <div class="button-group" style="justify-content: center; margin-top: 50px;">
+            <a href="README.md" class="btn" target="_blank">📖 Ler Documentação</a>
+            <a href="QUICK_START.md" class="btn btn-secondary" target="_blank">⚡ Começar Agora</a>
+        </div>
+
+        <footer>
+            <p>DJ Brow © 2026 - Sistema de Gestão Profissional para DJ e Eventos</p>
+            <p>Desenvolvido com ❤️ para profissionais de DJ</p>
+        </footer>
+    </div>
+</body>
+</html>
